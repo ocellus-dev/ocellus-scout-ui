@@ -4,6 +4,12 @@ All notable changes to the Ocellus Scout UI extension are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this
 project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.2] — 2026-07-11
+
+- **Icon: transparent corners** — the badge's rounded-tile corners are now
+  true alpha instead of flattened white, so the icon blends into the
+  marketplace banner and dark editor themes alike.
+
 ## [0.5.1] — 2026-07-11
 
 - **New marketplace icon** — the Ocellus brand badge (orange ring + wordmark on

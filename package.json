@@ -2,7 +2,7 @@
   "name": "ocellus-scout-ui",
   "displayName": "Ocellus Scout UI",
   "description": "Sidebar panels for Ocellus Scout \u2014 displays skill analysis, MCP server status, tool usage, and token tracking. Requires the Ocellus Scout Cursor plugin.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "publisher": "ocellus",
   "license": "MIT",
   "icon": "images/icon.png",
