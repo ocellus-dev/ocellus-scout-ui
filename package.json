@@ -1,0 +1,147 @@
+{
+  "name": "ocellus-scout-ui",
+  "displayName": "Ocellus Scout UI",
+  "description": "Sidebar panels for Ocellus Scout \u2014 displays skill analysis, MCP server status, tool usage, and token tracking. Requires the Ocellus Scout Cursor plugin.",
+  "version": "0.5.0",
+  "publisher": "ocellus",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "homepage": "https://ocellus.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ocellus-dev/ocellus-scout-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ocellus-dev/ocellus-scout-ui/issues"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "security",
+    "mcp",
+    "skills",
+    "audit",
+    "tokenomics"
+  ],
+  "galleryBanner": {
+    "color": "#d2401e",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ocellus-container",
+          "title": "Ocellus",
+          "icon": "images/ocellus.svg"
+        }
+      ]
+    },
+    "views": {
+      "ocellus-container": [
+        {
+          "id": "ocellus-mcp-servers",
+          "name": "MCP Servers"
+        },
+        {
+          "id": "ocellus-skills",
+          "name": "Skills"
+        },
+        {
+          "id": "ocellus-tool-log",
+          "name": "Tool Usage"
+        },
+        {
+          "id": "ocellus-tokenomics",
+          "name": "Tokenomics"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ocellus.refresh",
+        "title": "Ocellus: Scan Workspace",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ocellus.reanalyzeSkill",
+        "title": "Ocellus: Ask Agent to Inspect Skill",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "ocellus.checkServer",
+        "title": "Ocellus: Check Server Reputation",
+        "icon": "$(search)"
+      },
+      {
+        "command": "ocellus.showToolLog",
+        "title": "Ocellus: Show Tool Usage Log"
+      },
+      {
+        "command": "ocellus.refreshToolLog",
+        "title": "Ocellus: Refresh Tool Log",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ocellus.refreshTokenomics",
+        "title": "Ocellus: Refresh Tokenomics",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "ocellus.refresh",
+          "when": "view == ocellus-mcp-servers",
+          "group": "navigation"
+        },
+        {
+          "command": "ocellus.refresh",
+          "when": "view == ocellus-skills",
+          "group": "navigation"
+        },
+        {
+          "command": "ocellus.refreshToolLog",
+          "when": "view == ocellus-tool-log",
+          "group": "navigation"
+        },
+        {
+          "command": "ocellus.refreshTokenomics",
+          "when": "view == ocellus-tokenomics",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "ocellus.reanalyzeSkill",
+          "when": "view == ocellus-skills && viewItem == skill",
+          "group": "inline"
+        },
+        {
+          "command": "ocellus.checkServer",
+          "when": "view == ocellus-mcp-servers && viewItem =~ /^mcpServer-(pypi|npm|cargo|go)$/",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -watch -p tsconfig.json",
+    "package": "npm run compile && npx @vscode/vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}

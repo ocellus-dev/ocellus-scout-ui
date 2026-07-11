@@ -1,0 +1,14 @@
+.vscode/**
+.vscode-test/**
+src/**
+tsconfig.json
+node_modules/**
+**/*.map
+**/*.vsix
+err.txt
+package-lock.json
+smoke*.js
+scan-results*.json
+# Ship the rasterized icon.png (referenced by the manifest); the source SVG is
+# build-time only.
+images/icon.svg
